@@ -1,0 +1,2 @@
+# Layout-aware PDF extraction, including headings, emphasis, and tables.
+pymupdf4llm==2.3
