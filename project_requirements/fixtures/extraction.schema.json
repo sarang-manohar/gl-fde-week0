@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:northbridge:support-email-triage:extraction:v1.1",
+  "title": "Support Email Triage — Exactly Seven Extraction Fields",
+  "description": "Proposed FRS v1.1 schema. Contextual completeness, factual grounding and one-sentence summary require separate semantic evaluation. Duplicate object keys must be rejected by the JSON parser.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["category", "priority", "summary", "affected_user", "device_or_system", "known_issue", "missing_details"],
+  "properties": {
+    "category": {"type": "string", "enum": ["access", "hardware", "software", "network"]},
+    "priority": {"type": "string", "enum": ["high", "medium", "low"]},
+    "summary": {"type": "string", "minLength": 1, "pattern": "\\S"},
+    "affected_user": {"type": ["string", "null"], "minLength": 1, "pattern": "\\S"},
+    "device_or_system": {"type": ["string", "null"], "minLength": 1, "pattern": "\\S"},
+    "known_issue": {"enum": ["password_reset", "account_unlock", null]},
+    "missing_details": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {"type": "string", "enum": ["affected_user", "device_or_system", "error_message"]}
+    }
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"missing_details": {"contains": {"const": "affected_user"}}}},
+      "then": {"properties": {"affected_user": {"type": "null"}}}
+    },
+    {
+      "if": {"properties": {"missing_details": {"contains": {"const": "device_or_system"}}}},
+      "then": {"properties": {"device_or_system": {"type": "null"}}}
+    },
+    {
+      "if": {"properties": {"known_issue": {"enum": ["password_reset", "account_unlock"]}}},
+      "then": {"properties": {"category": {"const": "access"}}}
+    }
+  ]
+}

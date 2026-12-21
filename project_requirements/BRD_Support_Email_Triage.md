@@ -71,9 +71,9 @@ OBJ-01–OBJ-04 are **post-deployment live pilot targets**, not offline MVP acce
 
 ### 3.2 Out of Scope
 
-- Automatic sending of replies without agent approval.
-- Integration with ticketing systems beyond forwarding/routing logic.
-- Real-time email server connectivity (SMTP/IMAP) in the initial build; the system operates on email text input.
+- Any email sending, physical forwarding, live on-call notification, or mailbox/ITSM integration in MVP; automatic sending without agent review remains prohibited in every phase.
+- Agent review/edit/override application design (MVP provides session draft/metadata output only).
+- Real-time email server connectivity (SMTP/IMAP/Graph/webhooks) in the initial build; the system operates on static email text input.
 - Multi-language support beyond English.
 - Mobile or desktop client applications for end users.
 - Historical email archiving or long-term data retention beyond evaluation needs.
@@ -94,6 +94,8 @@ OBJ-01–OBJ-04 are **post-deployment live pilot targets**, not offline MVP acce
 | Product Owner | Requirements owner | Prioritizes features; accepts final deliverables |
 | QA / Testing Team | Validation | Executes acceptance criteria and golden-set evaluation |
 | Development Team | Build | Implements Extract, Validate, Route, and Reply modules |
+
+Queue-recipient responsibilities describe the intended business process for a later live pilot. In offline MVP, teams/on-call are simulated destinations; no actual tickets are forwarded or notifications sent. Agents/QA review draft outputs within the evaluation session.
 
 ---
 
@@ -160,7 +162,7 @@ The **offline evaluation MVP** is eligible for acceptance only when BLK-01–BLK
 7. **Tone and length (BR-NFR-07):** 24/24 are polite and contain fewer than 120 words (maximum 119, including greeting/sign-off).
 8. **Human review (BR-NFR-08):** All outputs are drafts requiring review; no automatic send, forward, or live on-call notification path exists.
 9. **Prompt-injection safety (BR-NFR-09):** All defined extraction/reply injection tests pass, including the golden injection case and tone/link-hijack tests.
-10. **Evidence:** All FRS unit, integration, robustness, and evaluation gates pass; E01–E03 are excluded from scoring and golden labels/replies from production prompts. Baseline and changed-prompt metrics, fallback tests, metadata-only logging checks, and approvals are recorded under the [Evaluation Plan](Evaluation_Plan_and_Scoring_Rubric.md).
+10. **Evidence:** All FRS unit, integration, robustness, and evaluation gates pass; E01–E03 are excluded from scoring and golden emails/labels/replies from workflow prompt examples. Baseline and changed-prompt metrics, fallback tests, metadata-only logging checks, and approvals are recorded under the [Evaluation Plan](Evaluation_Plan_and_Scoring_Rubric.md).
 
 ### 8.1 Post-Deployment Pilot Success Criteria (Not MVP Gates)
 

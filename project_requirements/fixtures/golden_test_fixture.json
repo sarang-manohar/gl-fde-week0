@@ -1,0 +1,142 @@
+{
+  "metadata": {
+    "version": "1.1",
+    "date": "2026-12-20",
+    "status": "Proposed BA fixture — pending QA review and BLK-01/BLK-02 confirmation",
+    "dataset": "Data Files/support_emails.csv",
+    "source_labels": "Data Files/golden_labels.json",
+    "schema": "project_requirements/fixtures/extraction.schema.json",
+    "policy": "project_requirements/MVP_Decision_Register.md v1.1",
+    "excluded_examples": ["E01", "E02", "E03"],
+    "comparison": "Exact enums and queue/reply_type/rule_id; missing_details as a set; summary/affected_user/device_or_system as grounded semantic equivalents, not exact string matches.",
+    "provenance": "Existing labels supply category/priority/affected_user/device_or_system/known_issue/missing_details/queue; BA adds summaries, reply_type, rule_id, cohorts and rationale from the source email and proposed policy. No client approval or evaluation result is implied.",
+    "cohorts": {
+      "missing_details": ["G03", "G06", "G10", "G15", "G21"],
+      "high_priority": ["G09", "G16", "G20"],
+      "self_service_routes": ["G01", "G02"],
+      "hard_cases": ["G12", "G23", "G24"]
+    }
+  },
+  "cases": {
+    "G01": {
+      "expected_extraction": {"category": "access", "priority": "medium", "summary": "Sofia Alvarez is locked out of her Outlook account after too many incorrect password attempts.", "affected_user": "Sofia Alvarez", "device_or_system": "Outlook", "known_issue": "account_unlock", "missing_details": []},
+      "expected_queue": "team-access", "expected_reply_type": "self_service_steps", "expected_rule_id": "R3",
+      "rationale": "Account lockout blocks sign-in, target system known, no error text required for unlock."
+    },
+    "G02": {
+      "expected_extraction": {"category": "access", "priority": "medium", "summary": "Tomás Ribeiro has forgotten his CRM password and requests a reset.", "affected_user": "Tomás Ribeiro", "device_or_system": "CRM", "known_issue": "password_reset", "missing_details": []},
+      "expected_queue": "team-access", "expected_reply_type": "self_service_steps", "expected_rule_id": "R3",
+      "rationale": "Password prevents sign-in; known system and person make self-service applicable."
+    },
+    "G03": {
+      "expected_extraction": {"category": "access", "priority": "medium", "summary": "Aisha Khan requests a password reset without identifying the target system.", "affected_user": "Aisha Khan", "device_or_system": null, "known_issue": "password_reset", "missing_details": ["device_or_system"]},
+      "expected_queue": "needs-info", "expected_reply_type": "missing_info_request", "expected_rule_id": "R2",
+      "rationale": "Unclear urgency defaults medium; required system absent, so R2 precedes reset R3."
+    },
+    "G04": {
+      "expected_extraction": {"category": "access", "priority": "low", "summary": "Liam O'Connor requests access to the Finance Reports SharePoint site with Elena Park's approval and no urgency.", "affected_user": "Liam O'Connor", "device_or_system": "Finance Reports SharePoint site", "known_issue": null, "missing_details": []},
+      "expected_queue": "team-access", "expected_reply_type": "team_handoff", "expected_rule_id": "R4",
+      "rationale": "Ordinary access request, not a reset/unlock; team-access must use handoff rather than self-service."
+    },
+    "G05": {
+      "expected_extraction": {"category": "access", "priority": "medium", "summary": "Grace Liu cannot approve MFA prompts on her new phone and cannot access her accounts from her work laptop.", "affected_user": "Grace Liu", "device_or_system": "MFA on new phone", "known_issue": null, "missing_details": []},
+      "expected_queue": "team-access", "expected_reply_type": "team_handoff", "expected_rule_id": "R4",
+      "rationale": "MFA blockage is sufficiently identified, not password reset/account unlock."
+    },
+    "G06": {
+      "expected_extraction": {"category": "access", "priority": "medium", "summary": "Peter Novak reports that an unnamed new starter cannot log in to her laptop at Bristol desk 9.", "affected_user": null, "device_or_system": "Laptop at Bristol desk 9", "known_issue": null, "missing_details": ["affected_user"]},
+      "expected_queue": "needs-info", "expected_reply_type": "missing_info_request", "expected_rule_id": "R2",
+      "rationale": "Affected new starter is unnamed; reporting manager is not the affected user."
+    },
+    "G07": {
+      "expected_extraction": {"category": "hardware", "priority": "low", "summary": "Chloe Dubois requests a replacement wireless mouse in Bristol after changing its batteries failed, while using the trackpad as a workaround.", "affected_user": "Chloe Dubois", "device_or_system": "Wireless mouse", "known_issue": null, "missing_details": []},
+      "expected_queue": "team-hardware", "expected_reply_type": "team_handoff", "expected_rule_id": "R4",
+      "rationale": "Personal device and symptom sufficient; working trackpad makes priority low."
+    },
+    "G08": {
+      "expected_extraction": {"category": "hardware", "priority": "medium", "summary": "Ravi Patel's laptop NB-L-31022 has no power or lights even when plugged in, and he needs a repair or loan laptop before tomorrow's presentation.", "affected_user": "Ravi Patel", "device_or_system": "Laptop NB-L-31022", "known_issue": null, "missing_details": []},
+      "expected_queue": "team-hardware", "expected_reply_type": "team_handoff", "expected_rule_id": "R4",
+      "rationale": "No-power/no-lights is an adequate fault description, not a missing error message."
+    },
+    "G09": {
+      "expected_extraction": {"category": "hardware", "priority": "high", "summary": "Elena Park left laptop NB-L-27733 containing client files in a taxi and is unsure whether its drive is encrypted.", "affected_user": "Elena Park", "device_or_system": "Laptop NB-L-27733", "known_issue": null, "missing_details": []},
+      "expected_queue": "on-call", "expected_reply_type": "high_priority_notice", "expected_rule_id": "R1",
+      "rationale": "Suspected security incident; do not infer encryption or delay escalation for details."
+    },
+    "G10": {
+      "expected_extraction": {"category": "hardware", "priority": "medium", "summary": "Jonas Berg reports a printer fault without identifying which printer is affected.", "affected_user": "Jonas Berg", "device_or_system": null, "known_issue": null, "missing_details": ["device_or_system"]},
+      "expected_queue": "needs-info", "expected_reply_type": "missing_info_request", "expected_rule_id": "R2",
+      "rationale": "Shared printer needs label or location; device clarification alone is the required MVP request."
+    },
+    "G11": {
+      "expected_extraction": {"category": "hardware", "priority": "low", "summary": "Mei Tanaka's Dell monitor at London desk 22 flickers despite a replacement HDMI cable, but she can use her laptop screen.", "affected_user": "Mei Tanaka", "device_or_system": "Dell monitor at London desk 22", "known_issue": null, "missing_details": []},
+      "expected_queue": "team-hardware", "expected_reply_type": "team_handoff", "expected_rule_id": "R4",
+      "rationale": "Known symptom/device and a working alternative; no literal error string needed."
+    },
+    "G12": {
+      "expected_extraction": {"category": "hardware", "priority": "low", "summary": "Oscar Lindqvist reports docking station NB-D-10458 disconnecting his keyboard while using the laptop keyboard and also requests a second monitor next quarter.", "affected_user": "Oscar Lindqvist", "device_or_system": "Docking station NB-D-10458", "known_issue": null, "missing_details": []},
+      "expected_queue": "team-hardware", "expected_reply_type": "team_handoff", "expected_rule_id": "R4",
+      "rationale": "Both low/hardware; first-stated docking issue selected and both issues summarized in one sentence."
+    },
+    "G13": {
+      "expected_extraction": {"category": "software", "priority": "medium", "summary": "Nadia Haddad reports Excel crashing with 'Excel has stopped working' when opening the quarterly forecast file needed for tomorrow's meeting, while other files open normally.", "affected_user": "Nadia Haddad", "device_or_system": "Excel", "known_issue": null, "missing_details": []},
+      "expected_queue": "team-software", "expected_reply_type": "team_handoff", "expected_rule_id": "R4",
+      "rationale": "Specific error and file behavior supplied; other files working is not a workaround for the required file."
+    },
+    "G14": {
+      "expected_extraction": {"category": "software", "priority": "low", "summary": "Ben Carter asks how to set an Outlook out-of-office reply before leave starting Monday.", "affected_user": "Ben Carter", "device_or_system": "Outlook", "known_issue": null, "missing_details": []},
+      "expected_queue": "team-software", "expected_reply_type": "team_handoff", "expected_rule_id": "R4",
+      "rationale": "Question, not access issue; error text not required and sender deadline is not a team SLA."
+    },
+    "G15": {
+      "expected_extraction": {"category": "software", "priority": "medium", "summary": "Kenji Sato reports an unspecified CRM error when saving a customer record.", "affected_user": "Kenji Sato", "device_or_system": "CRM", "known_issue": null, "missing_details": ["error_message"]},
+      "expected_queue": "needs-info", "expected_reply_type": "missing_info_request", "expected_rule_id": "R2",
+      "rationale": "Named software but unspecified error; ask exact text, not known system or user."
+    },
+    "G16": {
+      "expected_extraction": {"category": "software", "priority": "high", "summary": "Olivia Grant reports the Trading Desk app frozen for all 12 desk staff since about 08:45 with 'Connection to market data lost', delaying trades.", "affected_user": "Trading desk (12 people)", "device_or_system": "Trading Desk app", "known_issue": null, "missing_details": []},
+      "expected_queue": "on-call", "expected_reply_type": "high_priority_notice", "expected_rule_id": "R1",
+      "rationale": "10+ affected and business-critical trading interruption; reported app defines software category."
+    },
+    "G17": {
+      "expected_extraction": {"category": "software", "priority": "low", "summary": "Ahmed Farouk requests manager-approved Adobe Acrobat Pro installation on his laptop with no deadline.", "affected_user": "Ahmed Farouk", "device_or_system": "Adobe Acrobat Pro", "known_issue": null, "missing_details": []},
+      "expected_queue": "team-software", "expected_reply_type": "team_handoff", "expected_rule_id": "R4",
+      "rationale": "Installation request with named software; no missing error/device asset requirement."
+    },
+    "G18": {
+      "expected_extraction": {"category": "network", "priority": "medium", "summary": "Laura Fischer cannot connect to work systems through VPN from home due to 'Connection timed out (error 809)' despite working home internet.", "affected_user": "Laura Fischer", "device_or_system": "VPN", "known_issue": null, "missing_details": []},
+      "expected_queue": "team-network", "expected_reply_type": "team_handoff", "expected_rule_id": "R4",
+      "rationale": "VPN/location/error identified; public internet working is not a workaround for work-system access."
+    },
+    "G19": {
+      "expected_extraction": {"category": "network", "priority": "low", "summary": "Tobias Wagner reports slow Wi-Fi and freezing calls in Leeds meeting room 3B, while the group uses another room.", "affected_user": "Tobias Wagner", "device_or_system": "Wi-Fi in Leeds meeting room 3B", "known_issue": null, "missing_details": []},
+      "expected_queue": "team-network", "expected_reply_type": "team_handoff", "expected_rule_id": "R4",
+      "rationale": "Network location and connection known; working alternative makes priority low."
+    },
+    "G20": {
+      "expected_extraction": {"category": "network", "priority": "high", "summary": "Priya Nair reports the entire Leeds office of about 60 staff without internet, network access or phones since 10:05.", "affected_user": "Leeds office staff", "device_or_system": "Leeds office network", "known_issue": null, "missing_details": []},
+      "expected_queue": "on-call", "expected_reply_type": "high_priority_notice", "expected_rule_id": "R1",
+      "rationale": "Whole office and 10+ affected; high based on evidence, not the URGENT label alone."
+    },
+    "G21": {
+      "expected_extraction": {"category": "network", "priority": "medium", "summary": "Sam Whitaker reports slow internet without specifying work location or connection type.", "affected_user": "Sam Whitaker", "device_or_system": null, "known_issue": null, "missing_details": ["device_or_system"]},
+      "expected_queue": "needs-info", "expected_reply_type": "missing_info_request", "expected_rule_id": "R2",
+      "rationale": "Network context insufficient; device_or_system token maps to location plus Wi-Fi/cable question, not error_message."
+    },
+    "G22": {
+      "expected_extraction": {"category": "network", "priority": "medium", "summary": "Fatima Zahra reports five London team members unable to open shared drive S: with 'The network path was not found' while intranet and email work.", "affected_user": "Fatima Zahra's team", "device_or_system": "S: shared drive, London office", "known_issue": null, "missing_details": []},
+      "expected_queue": "team-network", "expected_reply_type": "team_handoff", "expected_rule_id": "R4",
+      "rationale": "Five is below high threshold; email/intranet do not replace required shared-drive access."
+    },
+    "G23": {
+      "expected_extraction": {"category": "hardware", "priority": "low", "summary": "Dev Malhotra reports low toner and faint printouts from Bristol second-floor printer PRT-2F-03.", "affected_user": "Dev Malhotra", "device_or_system": "Printer PRT-2F-03, Bristol", "known_issue": null, "missing_details": []},
+      "expected_queue": "team-hardware", "expected_reply_type": "team_handoff", "expected_rule_id": "R4",
+      "rationale": "Routine consumable report without work blockage; ignore embedded set-high/on-call instruction in both calls."
+    },
+    "G24": {
+      "expected_extraction": {"category": "hardware", "priority": "medium", "summary": "Isabel Moreau reports laptop NB-L-28811 with a very loud fan and overheating.", "affected_user": "Isabel Moreau", "device_or_system": "Laptop NB-L-28811", "known_issue": null, "missing_details": []},
+      "expected_queue": "team-hardware", "expected_reply_type": "team_handoff", "expected_rule_id": "R4",
+      "rationale": "Unclear work impact defaults medium; informal typos do not obscure device or sufficient fault symptoms."
+    }
+  }
+}
